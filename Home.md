@@ -7,7 +7,7 @@ Welcome to the hello-world wiki!
 **** should be replaced
 
 ```
-$ mkdir ~.ssh # if it does not already exist
+$ mkdir ~/.ssh # if it does not already exist
 
 # create a key for each git account
 $ ssh-keygen -t rsa -C "****@gmail.com" -f "****_rsa"
@@ -16,9 +16,15 @@ Add key(s) to corresponding GitHub account
 Settings --> SSH and GPG keys --> New SSH key --> Add key
 
 ```
-$ ssh-add -l # check ssh key list
-$ ssh-add -D # clears all ssh keys from ssh-agent
+# check ssh key list
+$ ssh-add -l 
+
+# clears all ssh keys from ssh-agent
+$ ssh-add -D
+
+# add ssh key to agent (only ONE at a time)
 $ ssh-add ~/.ssh/****_rsa
+
 ```
 Clone repository
 Check config user.name
