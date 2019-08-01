@@ -4,9 +4,9 @@ Welcome to the hello-world wiki!
 
 ## How to connect to multiple instances of GitHub on one computer
 
-### Check SSH configuration
+### 1. Check SSH configuration
 
-**** should be replaced
+*Note: variables are marked with "****" and should be replaced
 
 ```
 $ mkdir ~/.ssh # if it does not already exist
@@ -14,7 +14,7 @@ $ mkdir ~/.ssh # if it does not already exist
 # create a key for each git account
 $ ssh-keygen -t rsa -C "****@gmail.com" -f "****_rsa"
 ```
-Add key(s) to corresponding GitHub account
+### 2. Add key(s) to corresponding GitHub account
 Settings --> SSH and GPG keys --> New SSH key --> Add key
 
 ```
@@ -29,8 +29,7 @@ $ ssh-add ~/.ssh/****_rsa
 
 ```
 
-### Test success/failure
-and make sure that it is right
+### 3. Test success/failure
 ```
 # clone repository
 $ git clone git@github.com:********************
@@ -40,19 +39,26 @@ $ git config user.name
 
 # check config user.email
 $git config user.email
-```
-Create test file and push
 
-### Troubleshooting
+# create test file and push
+$ touch test.txt
+$ git add .
+$ git commit -m "test"
+$ git push
 ```
- ! [remote rejected] master -> master (push declined due to email privacy restrictions)
+
+### 4. Troubleshooting
+```
+# If you get the following error, please use the commands to reset the email
+
+! [remote rejected] master -> master (push declined due to email privacy restrictions)
 error: failed to push some refs to
 
-git config --global user.email "****@gmail.com"
-git rebase -i
-git commit --amend --reset-author
-git rebase --continue
-git push
+$ git config --global user.email "****@gmail.com"
+$ git rebase -i
+$ git commit --amend --reset-author
+$ git rebase --continue
+$ git push
 ```
 
 ### Useful links
@@ -65,3 +71,32 @@ git push
 [Markdown](https://guides.github.com/features/mastering-markdown/)
 
 [Pro Git Book](https://git-scm.com/book/en/v2)
+
+
+# Postgresql
+```
+# find all connections to db
+SELECT * FROM pg_stat_activity;
+
+# How to drop database when there are active connections
+
+# 1. connect to other db
+psql mydb
+
+# 2. Make sure no one can connect to the db
+
+/* Method 1: update system catalog */
+UPDATE pg_database SET datallowconn = 'false' WHERE datname = 'otherdb';
+
+/* Method 2: use ALTER DATABASE. Superusers still can connect!
+ALTER DATABASE otherdb CONNECTION LIMIT 0; */
+
+# 3. Force disconnection of all active clients
+SELECT pg_terminate_backend(pid)
+FROM pg_stat_activity
+WHERE datname = 'otherdb';
+
+# 4. Drop database
+DROP DATABASE otherdb;
+```
+[source link](https://dba.stackexchange.com/questions/11893/force-drop-db-while-others-may-be-connected)
