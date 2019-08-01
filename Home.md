@@ -8,6 +8,7 @@ Welcome to the hello-world wiki!
 
 ```
 $ mkdir ~.ssh # if it does not already exist
+
 # create a key for each git account
 $ ssh-keygen -t rsa -C "****@gmail.com" -f "****_rsa"
 ```
@@ -27,7 +28,9 @@ Create test file and push
 
 ### Troubleshooting
 ```
-# Commands
+ ! [remote rejected] master -> master (push declined due to email privacy restrictions)
+error: failed to push some refs to
+
 git config --global user.email "****@gmail.com"
 git rebase -i
 git commit --amend --reset-author
