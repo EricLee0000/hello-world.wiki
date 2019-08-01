@@ -4,6 +4,20 @@ Welcome to the hello-world wiki!
 
 ## How to connect to multiple instances of GitHub on one computer
 ```
+$ mkdir ~.ssh # if it does not already exist
+# create a key for each git account
+$ ssh-keygen -t rsa -C "email@email.com" -f "file_name"
+```
+Add key to GitHub
+Settings --> SSH and GPG keys --> New SSH key --> Add key
+
+```
+x = email
+y = name of ssh key file to be generated
+$ ssh-keygen -t "x" -f "y"
+```
+
+```
 # Variables
 email@email.com
 
