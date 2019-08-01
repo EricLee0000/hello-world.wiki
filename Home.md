@@ -4,6 +4,8 @@ Welcome to the hello-world wiki!
 
 ## How to connect to multiple instances of GitHub on one computer
 
+### Check SSH configuration
+
 **** should be replaced
 
 ```
@@ -26,10 +28,19 @@ $ ssh-add -D
 $ ssh-add ~/.ssh/****_rsa
 
 ```
-Clone repository
-Check config user.name
-Check config user.email
 
+### Test success/failure
+and make sure that it is right
+```
+# clone repository
+$ git clone git@github.com:********************
+
+# check config user.name
+$ git config user.name
+
+# check config user.email
+$git config user.email
+```
 Create test file and push
 
 ### Troubleshooting
