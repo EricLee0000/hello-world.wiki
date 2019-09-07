@@ -7,6 +7,7 @@ Welcome to the hello-world wiki!
 ### 1. Check SSH configuration
 
 *Note: variables are marked with "****" and should be replaced
+**IMPORTANT**: Make sure you use the email provided in your git "settings" in the "Keep my email addresses private" section
 
 ```
 $ mkdir ~/.ssh # if it does not already exist
@@ -55,10 +56,7 @@ $ git push
 error: failed to push some refs to
 
 $ git config --global user.email "****@gmail.com"
-$ git rebase -i
-$ git commit --amend --reset-author
-$ git rebase --continue
-$ git push
+uncommit and try again
 ```
 
 ### Useful links
